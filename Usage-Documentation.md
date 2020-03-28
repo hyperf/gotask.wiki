@@ -1,6 +1,6 @@
 PHP将数据用json序列化后传递给Go。Go将json反序列化成指定方法中约束的类型。Go运算完成后，通过同样的方式将结果序列化投递给PHP，PHP反序列化拿到数组。
 
-通过添加`RelayInterface::PAYLOAD_RAW` flag，也可以不序列化，直接投递字节。
+通过添加`PAYLOAD_RAW` flag，也可以不序列化，直接投递字节。
 
 ## 函数定义
 ```php
@@ -9,7 +9,7 @@ function call($method, $payload = null, $flag = 0);
 * $method: IPC函数名，形如'Struct.Func'。
 * $payload: 需要传递的信息。任何可以JSON序列化的值均可。
 * $flag: IPC协议的Flag。
-** Spiral\Goridge\RelayInterface::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
+** Reasno\GoTask\GoTask::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
 
 ```go
 func (app *App) HelloString(payload interface{}, result *interface{}) err error
@@ -47,7 +47,7 @@ func (a *App) HelloStruct(name Name, r *interface{}) error {
 
 ### 二进制投递示例
 ```php
-$task->call('App.HelloBytes', base64_encode('My Bytes'), RelayInterface::PAYLOAD_RAW);
+$task->call('App.HelloBytes', base64_encode('My Bytes'), GoTask::PAYLOAD_RAW);
 ```
 
 ```go
