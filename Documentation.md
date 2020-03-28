@@ -20,9 +20,9 @@ interface GoTask
 
 ```php
 $socketIPC = new SocketIPC('127.0.0.1:6001');
-$pipeIPC = new PipeIPC($process);
-$socketGoTask = new SocketGoTask($connectionPool);
-$pipeTask = new PipeTask($process);
+$pipeIPC = new PipeIPC($process); //类型Swoole\Process
+$socketGoTask = new SocketGoTask($connectionPool); //类型Reasno\GoTask\GoTaskConnectionPool
+$pipeGoTask = new PipeGoTask($process); //类型Swoole\Process
 ```
 ## 函数定义
 ```php
