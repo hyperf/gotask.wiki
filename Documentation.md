@@ -23,6 +23,7 @@ $socketIPC = new SocketIPC('127.0.0.1:6001');
 $pipeIPC = new PipeIPC($process); //Swoole\Process
 $socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnectionPool
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
+```
 
 go侧需要调用`gotask.Register()`方法注册至少一个Struct作为服务容器，然后执行`gotast.Run()`启动服务。
 ```go
