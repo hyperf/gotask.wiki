@@ -29,7 +29,8 @@ go侧需要调用`gotask.Register()`方法注册至少一个Struct作为服务�
 ```go
 // Register a net/rpc compatible service
 func Register(receiver interface{}) error
-
+```
+```go
 // Run the sidecar, receive any fatal errors.
 func Run() error
 ```
