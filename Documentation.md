@@ -25,7 +25,15 @@ $socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnect
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
 ```
 
-go侧需要调用`gotask.Register()`方法注册至少一个[net/rpc](https://golang.org/pkg/net/rpc/)风格的Struct作为服务容器，然后执行`gotast.Run()`启动服务。
+go侧需要至少一个[net/rpc](https://golang.org/pkg/net/rpc/)风格的Struct作为服务容器，
+
+```go
+type T struct {}
+// net/rpc structs must have method like this:
+func (t *T) MethodName(argType T1, replyType *T2) error
+```
+
+调用`gotask.Register(new(T))`将其注册，然后执行`gotast.Run()`启动服务。
 ```go
 // Register a net/rpc compatible service
 func Register(receiver interface{}) error
@@ -35,11 +43,6 @@ func Register(receiver interface{}) error
 func Run() error
 ```
 
-```go
-type T struct {}
-// net/rpc structs must have method like this:
-func (t *T) MethodName(argType T1, replyType *T2) error
-```
 ## 函数定义
 ```php
 interface GoTask
