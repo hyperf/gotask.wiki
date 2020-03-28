@@ -25,7 +25,7 @@ $socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnect
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
 ```
 
-go侧需要调用`gotask.Register()`方法注册至少一个Struct作为服务容器，然后执行`gotast.Run()`启动服务。
+go侧需要调用`gotask.Register()`方法注册至少一个net/rpc风格的Struct作为服务容器，然后执行`gotast.Run()`启动服务。
 ```go
 // Register a net/rpc compatible service
 func Register(receiver interface{}) error
