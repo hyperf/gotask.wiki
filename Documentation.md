@@ -3,6 +3,27 @@ PHP将数据用json序列化后传递给Go。Go将json反序列化成指定方�
 
 通过添加`PAYLOAD_RAW` flag，也可以不序列化，直接投递字节。
 
+## 创建一个GoTask
+PHP侧一共有四种GoTask实现，具有共同的interface，可以根据情况选择。
+```php
+interface GoTask
+{
+    function call($method, $payload = null, $flag = 0);
+}
+```
+|  | 限单协程使用 | 跨协程使用 | 
+|--|--| -- |
+| 通过Socket投递 | SocketIPC | SocketGoTask |
+| 通过标准输入输出投递 | PipeIPC | PipeGoTask |
+
+在Hyperf中，通过容器注入GoTask，注入的实例是SocketGoTask，当做单例使用即可。
+
+```php
+$socketIPC = new SocketIPC('127.0.0.1:6001');
+$pipeIPC = new PipeIPC($process);
+$socketGoTask = SocketGoTask($connectionPool);
+$pipeTask = new PipeTask($process);
+```
 ## 函数定义
 ```php
 interface GoTask
@@ -72,12 +93,3 @@ func (a *App) HelloBytes(name []byte, r *[]byte) error {
 ```
 * 如果缺少address参数，则使用stdin/stdout管道通讯。
 * 如设置standalone参数则边车独立Swoole进程运行。
-
-## 不同的GoTask interface实现
-PHP侧一共有四种GoTask实现，可以根据情况选择。
-|  | 限单协程使用 | 跨协程使用 | 
-|--|--| -- |
-| 通过Socket投递 | SocketIPC | SocketGoTask |
-| 通过标准输入输出投递 | PipeIPC | PipeGoTask |
-
-在Hyperf中，通过容器注入GoTask，注入的实例是SocketGoTask，当做单例使用即可。
