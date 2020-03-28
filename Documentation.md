@@ -36,6 +36,7 @@ func Run() error
 ```
 
 ```go
+type T struct {}
 // net/rpc structs must have method like this:
 func (t *T) MethodName(argType T1, replyType *T2) error
 ```
