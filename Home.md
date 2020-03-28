@@ -9,4 +9,4 @@ https://github.com/Reasno/gotask/wiki/Quickstart-PHP-(For-Non-Hyperf-Users)
 ## Hyperf快速开始
 https://github.com/Reasno/gotask/wiki/Quickstart-PHP-(For-Hyperf-Users)
 ## 文档
-https://github.com/Reasno/gotask/wiki/Usage-Documentation
+https://github.com/Reasno/gotask/wiki/Documentation
