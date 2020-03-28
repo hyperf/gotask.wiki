@@ -15,6 +15,7 @@ $process = new Process(function (Process $process) {
     $process->exec(__DIR__ . '/../app', ['-address', '127.0.0.1:6001']);
 });
 $process->start();
+sleep(1);
 
 run(function () {
     $task = new RPC(
