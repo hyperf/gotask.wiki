@@ -1,4 +1,6 @@
-PHP将数据用json序列化后传递给Go。Go将json反序列化成指定方法中约束的类型。yun
+PHP将数据用json序列化后传递给Go。Go将json反序列化成指定方法中约束的类型。Go运算完成后，通过同样的方式将结果序列化投递给PHP，PHP反序列化拿到数组。
+
+通过添加`RelayInterface::PAYLOAD_RAW` flag，也可以不序列化，直接投递字节。
 
 ## 函数定义
 ```php
@@ -17,3 +19,40 @@ func (app *App) HelloString(payload interface{}, result *interface{}) error
 * payload：接收的信息。可以约束类型。
 * result：返回的信息。
 
+### 结构化投递示例
+
+```php
+$task->call('App.HelloStruct', [
+        'firstName' => 'LeBron',
+        'lastName' => 'James',
+        'id' => 23,
+    ]));
+```
+
+```go
+type Name struct {
+	Id        int    `json:"id"`
+	FirstName string `json:"firstName"`
+	LastName  string `json:"lastName"`
+}
+
+func (a *App) HelloStruct(name Name, r *interface{}) error {
+	*r = map[string]Name{
+		"hello": name,
+	}
+	return nil
+}
+```
+
+### 二进制投递示例
+```php
+$task->call('App.HelloBytes', base64_encode('My Bytes'), RelayInterface::PAYLOAD_RAW);
+```php
+
+```go
+func (a *App) HelloBytes(name []byte, r *[]byte) error {
+	reader := base64.NewDecoder(base64.StdEncoding, bytes.NewReader(name))
+	*r, _ = ioutil.ReadAll(reader)
+	return nil
+}
+```
