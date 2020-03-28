@@ -3,9 +3,7 @@
 
 declare(strict_types=1);
 
-use Reasno\GoTask\Relay\CoroutineSocketRelay;
-use Spiral\Goridge\RelayInterface;
-use Spiral\Goridge\RPC;
+use Reasno\GoTask\IPC\SocketIPC;
 use Swoole\Process;
 use function Swoole\Coroutine\run;
 
@@ -18,9 +16,7 @@ $process->start();
 sleep(1);
 
 run(function () {
-    $task = new RPC(
-        new CoroutineSocketRelay('127.0.0.1', 6001)
-    );
+    $task = new SocketIPC('127.0.0.1:6001');
     var_dump($task->call('App.Hi', 'Reasno'));
 });
 ```
