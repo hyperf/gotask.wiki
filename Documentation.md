@@ -4,7 +4,10 @@ PHP将数据用json序列化后传递给Go。Go将json反序列化成指定方�
 
 ## 函数定义
 ```php
-function call($method, $payload = null, $flag = 0);
+interface GoTask
+{
+    function call($method, $payload = null, $flag = 0);
+}
 ```
 * $method: IPC函数名，形如'Struct.Func'。
 * $payload: 需要传递的信息。任何可以JSON序列化的值均可。
@@ -68,3 +71,7 @@ func (a *App) HelloBytes(name []byte, r *[]byte) error {
 ```
 * 如果缺少address参数，则使用stdin/stdout管道通讯。
 * 如设置standalone参数则边车独立Swoole进程运行。
+
+## Classes and packages
+```
+class PipeGoTask implements GoTask
