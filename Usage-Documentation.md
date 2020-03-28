@@ -12,12 +12,13 @@ function call($method, $payload = null, $flag = 0);
 ** Spiral\Goridge\RelayInterface::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
 
 ```go
-func (app *App) HelloString(payload interface{}, result *interface{}) error
+func (app *App) HelloString(payload interface{}, result *interface{}) err error
 ```
 
 * app: go注册的服务struct
 * payload：接收的信息。可以约束类型。
 * result：返回的信息。
+* err: 如果不为nil，则会转化为PHP侧的异常抛出
 
 ### 结构化投递示例
 
