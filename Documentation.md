@@ -9,7 +9,7 @@ function call($method, $payload = null, $flag = 0);
 * $method: IPC函数名，形如'Struct.Func'。
 * $payload: 需要传递的信息。任何可以JSON序列化的值均可。
 * $flag: IPC协议的Flag。
-* * Reasno\GoTask\GoTask::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
+  * Reasno\GoTask\GoTask::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
 
 ```go
 func (app *App) HelloString(payload interface{}, result *interface{}) err error
