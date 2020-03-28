@@ -39,3 +39,14 @@ return [
 * `pool`: Hyperf的[连接池](https://doc.hyperf.io/#/zh-cn/pool)参数。
 
 如无特殊需要，默认配置无需修改。
+
+在项目根目录会生成一个gotask文件夹，内含一个cmd/app.go文件和一个go.sum的文件。该文件夹可以作为go工程使用。
+
+进入gotask文件夹，可以直接编译并安装go方面的依赖。
+
+```
+cd gotask
+go build -o ../bin/app cmd/app.go
+```
+
+按照最佳实践，我们将编译好的app放到Hyperf项目bin目录下。
