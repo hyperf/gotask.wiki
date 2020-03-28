@@ -47,7 +47,7 @@ func (a *App) HelloStruct(name Name, r *interface{}) error {
 ### 二进制投递示例
 ```php
 $task->call('App.HelloBytes', base64_encode('My Bytes'), RelayInterface::PAYLOAD_RAW);
-```php
+```
 
 ```go
 func (a *App) HelloBytes(name []byte, r *[]byte) error {
