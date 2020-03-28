@@ -21,7 +21,7 @@ interface GoTask
 ```php
 $socketIPC = new SocketIPC('127.0.0.1:6001');
 $pipeIPC = new PipeIPC($process);
-$socketGoTask = SocketGoTask($connectionPool);
+$socketGoTask = new SocketGoTask($connectionPool);
 $pipeTask = new PipeTask($process);
 ```
 ## 函数定义
