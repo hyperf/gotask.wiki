@@ -1,5 +1,3 @@
-1. 编写并构建Go工程。
-
 ```go
 package main
 
