@@ -10,7 +10,7 @@ GoTask通过[Swoole进程管理功能](https://wiki.swoole.com/#/process)启动G
 * 支持结构化数据、二进制数据投递
 * go边车兼容[net/rpc](https://cloud.tencent.com/developer/section/1143675)
 * 自带连接池支持
-* 深度Hyperf框架融合
+* 可独立使用，也可深度Hyperf框架融合
 
 ## Perfect For
 * 执行阻塞函数，如MongoDB查询
