@@ -73,13 +73,18 @@ func (a *App) HelloBytes(name []byte, r *[]byte) error {
 * 如设置standalone参数则边车独立Swoole进程运行。
 
 ## 不同的GoTask interface实现
+PHP侧一共有四种GoTask实现，可以根据情况选择。
+|  | 单协程使用 | 跨协程使用 | 
+|--|--| -- |
+| 通过Socket投递 | SocketIPC | SocketGoTask |
+| 通过标准输入输出投递 | PipeIPC | PipeGoTask |
 ```php
 /**
  * Class SocketIPC uses sockets to communicate.
  * It can only be used in one coroutine.
  * @package Reasno\GoTask\IPC
  */
-class SocketIPC implements GoTask
+class SocketIPC implements GoTask{}
 
 /**
  * Class PipeIPC uses pipes to communicate.
@@ -87,7 +92,7 @@ class SocketIPC implements GoTask
  * @package Reasno\GoTask\IPC
  */
 
-class PipeIPC implements GoTask
+class PipeIPC implements GoTask{}
 
 /**
  * use stdin/stdout pipes to communicate.
@@ -95,7 +100,7 @@ class PipeIPC implements GoTask
  * It is safe in multiple coroutines and multiple processes.
  * @package Reasno\GoTask
  */
-class PipeGoTask implements GoTask
+class PipeGoTask implements GoTask{}
 
 /**
  * Class SocketGoTask use sockets to communicate.
@@ -103,5 +108,5 @@ class PipeGoTask implements GoTask
  * It is safe in multiple coroutines and multiple processes.
  * @package Reasno\GoTask
  */
-class SocketGoTask implements GoTask
+class SocketGoTask implements GoTask{}
 ```
