@@ -1,0 +1,10 @@
+GoTask通过[Swoole进程管理功能](https://wiki.swoole.com/#/process)启动用户编写的Go进程作为Swoole主进程边车(Sidecar)，通过[高速进程通讯](https://wiki.swoole.com/#/learn?id=%e4%bb%80%e4%b9%88%e6%98%afipc)将任务投递给边车处理后接收返回值。
+
+* 超高速低消耗
+* Co/Socket实现，100%协程化
+* 支持Unix Socket、TCP、stdin/stdout管道
+* 边车自动启停
+* 完善的错误处理
+* 支持结构化数据、二进制数据投递
+* go实现兼容net/rpc
+* 自带连接池
