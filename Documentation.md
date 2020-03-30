@@ -102,13 +102,3 @@ func (a *App) HelloBytes(name []byte, r *[]byte) error {
 	return nil
 }
 ```
-## 边车进程启动参数
-
-```bash
-  -address string
-    	must be a unix socket or tcp address:port like 127.0.0.1:6001
-  -standalone
-    	ignore parent process status
-```
-* 如果缺少address参数，则使用stdin/stdout管道通讯。
-* 如设置standalone参数则边车独立Swoole进程运行。
