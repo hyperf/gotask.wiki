@@ -154,3 +154,30 @@ run(function () {
     $server->start();
 });
 ```
+
+在Hyperf项目中，只要配置一下就可以了。
+
+```php
+    'go2php' => [
+        'enable' => false,
+        'address' => \Reasno\GoTask\ConfigProvider::address(),
+    ],
+```
+在Go边车中，可以通过FQCN调用PHP对象的方法。
+```go
+	client, err := gotask.NewAutoClient()
+	if err != nil {
+		log.Fatalln(err)
+	}
+	defer client.Close()
+
+	{
+		var res []byte
+		err = client.Call("Namespace\\Example::HelloString", "Reasno", &res)
+		if err != nil {
+			log.Fatalln(err)
+		}
+		fmt.Println(string(res))
+	}
+```
+使用的协议与PHP2go完全一致。
