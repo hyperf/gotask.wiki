@@ -180,4 +180,6 @@ run(function () {
 		fmt.Println(string(res))
 	}
 ```
-使用的协议与PHP2go完全一致。
+在Hyperf框架中，该对象是从容器中取的且为长生命周期，可以使用依赖注入。
+
+go2php使用的协议与php2go完全一致，不在赘述。
