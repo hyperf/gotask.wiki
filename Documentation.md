@@ -179,6 +179,9 @@ run(function () {
 	fmt.Println(string(res))
 ```
 ```php
+<?php
+namespace Namespace;
+
 class Example
 {
     public function HelloString(string $payload)
