@@ -16,7 +16,7 @@ $process->start();
 sleep(1);
 
 run(function () {
-    $task = new SocketIPC('127.0.0.1:6001');
+    $task = new SocketIPCSender('127.0.0.1:6001');
     var_dump($task->call('App.Hi', 'Reasno'));
 });
 ```
