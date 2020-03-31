@@ -1,9 +1,42 @@
-## 原理
+## Go项目管理
+使用两种语言来编写一个项目具有天生的复杂性。为了易于使用，GoTask项目的目标之一就是极力降低引入Go语言的成本。
+
+###构建
+建议将Go的构建方式打包到Hyperf或其他Swoole框架的启动命令中。这样便不会出现Go语言和PHP不同步的现象。缺点是启动会变慢一些。
+为了方便进行Demo演示，也可以在PHP脚本开始处利用PHP的`exec`函数进行打包。
+
+对于Hyperf用户，GoTask已经集成了自动构建Go项目的选项。
+```php
+//config/autoload/gotask.php
+    'go_build' => [
+        'enable' => false,
+        'workdir' => BASE_PATH . '/gotask',
+        'command' => 'go build -o ../bin/app cmd/app.go',
+    ],
+```
+在将`enable`设为`true`后启动项目时将会在默认路径进行自动打包。
+
+### 运行
+通过Swoole进程管理Go边车存在几个好处，首先，Go项目的生命周期将完全由Swoole接管。Swoole启动Go启动，Swoole停则Go停。当Go崩溃时，Swoole会将Go拉起。其次，Go将继承Swoole的环境变量，这使得我们可以共享配置信息。
+
+在非Hyperf项目中，可以手动启动Go边车或使用其他框架推荐的方式封装。
+```
+$process = new Process(function (Process $process) {
+    $process->exec(__DIR__ . '/app', ['-address', ADDR]);
+});
+$process->start();
+```
+
+在Hyperf的项目中，只要配置`gotask.enable`处于开启状态，边车就是自动启停的。在0.2.0版本以后，Go边车的stdout也将重定向到PHP侧，由PHP统一输出，这使得go语言可以复用PHP的日志配置，比如通过monolog对日志进行分页等。
+
+## 投递
+### 原理
+
 PHP将数据用json序列化后传递给Go。Go将json反序列化成指定方法中约束的类型。Go运算完成后，通过同样的方式将结果序列化投递给PHP，PHP反序列化拿到数组。
 
 通过添加`PAYLOAD_RAW` flag，也可以不序列化，直接投递字节。
 
-## 创建一个GoTask
+### 创建一个GoTask
 PHP侧一共有四种GoTask实现，具有共同的interface，可以根据情况选择。
 ```php
 interface GoTask
@@ -19,8 +52,8 @@ interface GoTask
 在Hyperf中，通过容器注入GoTask，注入的实例是SocketGoTask，当做单例使用即可。
 
 ```php
-$socketIPC = new SocketIPC('127.0.0.1:6001');
-$pipeIPC = new PipeIPC($process); //Swoole\Process
+$socketIPCSender = new SocketIPCSender('127.0.0.1:6001');
+$pipeIPCSender = new PipeIPCSender($process); //Swoole\Process
 $socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnectionPool
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
 ```
@@ -43,7 +76,7 @@ func Register(receiver interface{}) error
 func Run() error
 ```
 
-## 函数定义
+### 函数定义
 ```php
 interface GoTask
 {
@@ -65,7 +98,7 @@ func (app *App) HelloString(payload interface{}, result *interface{}) err error
 * err: 如果不为nil，则会转化为PHP侧的异常抛出
 * 服务interface与net/rpc兼容。
 
-### 结构化投递示例
+#### 结构化投递示例
 
 ```php
 $task->call('App.HelloStruct', [
@@ -90,7 +123,7 @@ func (a *App) HelloStruct(name Name, r *interface{}) error {
 }
 ```
 
-### 二进制投递示例
+#### 二进制投递示例
 ```php
 $task->call('App.HelloBytes', base64_encode('My Bytes'), GoTask::PAYLOAD_RAW);
 ```
