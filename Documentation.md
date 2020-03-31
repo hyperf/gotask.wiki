@@ -20,7 +20,7 @@
 通过Swoole进程管理Go边车存在几个好处，首先，Go项目的生命周期将完全由Swoole接管。Swoole启动Go启动，Swoole停则Go停。当Go崩溃时，Swoole会将Go拉起。其次，Go将继承Swoole的环境变量，这使得我们可以共享配置信息。
 
 在非Hyperf项目中，可以手动启动Go边车或使用其他框架推荐的方式封装。
-```
+```php
 $process = new Process(function (Process $process) {
     $process->exec(__DIR__ . '/app', ['-address', ADDR]);
 });
@@ -134,4 +134,23 @@ func (a *App) HelloBytes(name []byte, r *[]byte) error {
 	*r, _ = ioutil.ReadAll(reader)
 	return nil
 }
+```
+
+## Go向PHP投递
+
+在某些时候，Go可能也需要调用PHP的函数。在0.2.0版本以后加入了go2php的支持。
+
+非Hyperf项目中，请在Go的启动参数中传入go2php的socket地址。
+```php
+
+$process = new Process(function (Process $process) {
+    sleep(1);
+    $process->exec(__DIR__ . '/app', ['-go2php-address', ADDR]);
+}, false, 0, true);
+$process->start();
+
+run(function () {
+    $server = new SocketIPCReceiver(ADDR);
+    $server->start();
+});
 ```
