@@ -171,14 +171,12 @@ run(function () {
 	}
 	defer client.Close()
 
-	{
-		var res []byte
-		err = client.Call("Namespace\\Example::HelloString", "Reasno", &res)
-		if err != nil {
-			log.Fatalln(err)
-		}
-		fmt.Println(string(res))
+	var res []byte
+	err = client.Call("Namespace\\Example::HelloString", "Reasno", &res)
+	if err != nil {
+		log.Fatalln(err)
 	}
+	fmt.Println(string(res))
 ```
 在Hyperf框架中，该对象是从容器中取的且为长生命周期，可以使用依赖注入。
 
