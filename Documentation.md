@@ -178,6 +178,8 @@ run(function () {
 	}
 	fmt.Println(string(res))
 ```
+> 这里因为PHP的socket address已经通过启动参数传入，所以`NewAutoClient()`就不用再传地址了。如果不知道地址，可以使用`NewClient(conn net.Conn)`来创建客户端。
+
 ```php
 <?php
 namespace Namespace;
