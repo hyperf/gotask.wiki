@@ -202,7 +202,7 @@ go2php使用的协议与php2go完全一致，不在赘述。
 ### 日志
 在 0.3.0 后go语言新增"github.com/reasno/gotask/pkg/log"包。Hyperf下开启`gotask.go2php.enable`后可用。
 
-log模块与默认的日志stdout重定向不同，原理通过socket将日志投递给PHP，遵循PSR-3规范，功能更为丰富。可以理解为Hyperf日志组件的Go实现。
+log模块与默认的日志stdout重定向不同，是通过socket将日志投递给PHP。遵循PSR-3规范，功能更为丰富。可以理解为Hyperf日志组件的Go实现。
 
 文档：https://godoc.org/github.com/Reasno/gotask/pkg/log
 
