@@ -197,7 +197,7 @@ class Example
 ```
 在Hyperf框架中，该对象从容器中获取的且为长生命周期，可以使用依赖注入。
 
-go2php使用的协议与php2go完全一致，不在赘述。
+go2php使用的协议与php2go完全一致，不再赘述。
 
 ### 日志
 在 0.3.0 后go语言新增"github.com/reasno/gotask/pkg/log"包。Hyperf下开启`gotask.go2php.enable`后可用。
