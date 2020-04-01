@@ -27,7 +27,17 @@ $process = new Process(function (Process $process) {
 $process->start();
 ```
 
-在Hyperf的项目中，只要配置`gotask.enable`处于开启状态，边车就是自动启停的。在0.2.0版本以后，Go边车的stdout也将重定向到PHP侧，由PHP统一输出，这使得Go边车可以复用PHP的日志配置，比如通过monolog对日志进行分页等。
+在Hyperf的项目中，只要配置`gotask.enable`处于开启状态，边车就是自动启停的。在0.2.0版本以后，Go边车的stdout也默认重定向到PHP侧，由PHP统一输出，这使得Go边车可以复用PHP的日志配置，比如通过monolog对日志进行分页等。
+
+相关配置：
+
+```php
+//config/autoload/gotask.php
+    'go_log' => [
+        'redirect' => true,
+        'level' => 'info',
+    ],
+```
 
 ## PHP向Go投递
 ### 原理
