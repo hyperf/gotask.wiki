@@ -56,6 +56,8 @@ $socketIPCSender = new SocketIPCSender('127.0.0.1:6001');
 $pipeIPCSender = new PipeIPCSender($process); //Swoole\Process
 $socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnectionPool
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
+//Hyperf only
+$goTask = ApplicationContext::getContainer()->get(GoTask::class);
 ```
 
 go侧需要至少一个[net/rpc](https://golang.org/pkg/net/rpc/)风格的Struct作为服务容器，
