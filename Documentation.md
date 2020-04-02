@@ -6,6 +6,7 @@
 为了方便进行Demo演示，也可以在PHP脚本开始处利用PHP的`exec`函数进行打包。
 
 对于Hyperf用户，GoTask已经集成了自动构建Go项目的选项。
+
 ```php
 //config/autoload/gotask.php
     'go_build' => [
@@ -15,6 +16,8 @@
     ],
 ```
 在将`enable`设为`true`后启动项目时将会在默认路径进行自动打包。
+
+> 不建议生产环境使用该选项。
 
 ### 运行
 通过Swoole进程管理Go边车存在几个好处，首先，Go项目的生命周期将完全由Swoole接管。Swoole启动Go启动，Swoole停则Go停。当Go崩溃时，Swoole会将Go拉起。其次，Go将继承Swoole的环境变量，这使得我们可以共享配置信息。
