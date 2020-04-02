@@ -59,8 +59,8 @@ interface GoTask
 ```
 |  | 限单协程使用 | 跨协程使用 | 
 |--|--| -- |
-| 通过Socket投递 | SocketIPC | SocketGoTask |
-| 通过标准输入输出投递 | PipeIPC | PipeGoTask |
+| 通过Socket投递 | SocketIPCSender | SocketGoTask |
+| 通过标准输入输出投递 | PipeIPCSender | PipeGoTask |
 
 在Hyperf中，通过容器注入GoTask，注入的实例是SocketGoTask，当做单例使用即可。
 
@@ -69,7 +69,7 @@ $socketIPCSender = new SocketIPCSender('127.0.0.1:6001');
 $pipeIPCSender = new PipeIPCSender($process); //Swoole\Process
 $socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnectionPool
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
-//Hyperf only
+/** @var SocketGoTask $gotask (Hyperf only) */
 $goTask = ApplicationContext::getContainer()->get(GoTask::class);
 ```
 
