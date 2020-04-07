@@ -42,24 +42,6 @@ $process->start();
     ],
 ```
 
-### 代码生成
-1.0.0后开始支持通过go语言反射生成PHP代码。
-
-执行
-```bash
-./bin/app -reflect
-```
-即可在`app/GoTask`目录下生成GoTask对应的PHP代码。
-
-如需修改代码目录，可以在Go服务上加PHPPath和PHPNamespace两个公开变量。
-
-```go
-type App struct{
-  PHPPath string
-  PHPNamespace string
-}
-```
-
 ## PHP向Go投递
 ### 原理
 
@@ -167,6 +149,56 @@ func (a *App) HelloBytes(name []byte, r *[]byte) error {
 	reader := base64.NewDecoder(base64.StdEncoding, bytes.NewReader(name))
 	*r, _ = ioutil.ReadAll(reader)
 	return nil
+}
+```
+
+### 代码生成
+PHP通过`call($method, $payload = null, $flag = 0)`方法调用Go服务时，由于$method只是一个字符串，这意味着无法提供IDE提示和静态分析。我们可以对PHP类进行进一步的封装，比如：
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace App\GoTask;
+
+use Reasno\GoTask\GoTask;
+use Reasno\GoTask\GoTaskProxy;
+
+class Worker extends GoTaskProxy
+{
+    /**
+     * @param string $payload
+     * @return bool
+     */
+    public function test(string $payload) : bool
+    {
+        return parent::call("Worker.Test", $payload, 0);
+    }
+
+    /**
+     * @param  $payload
+     * @return mixed
+     */
+    public function debug($payload)
+    {
+        return parent::call("Worker.Debug", $payload, GoTask::PAYLOAD_RAW);
+    }
+}`
+```
+1.0.0后，支持通过go语言反射自动生成上述PHP代码封装。
+
+执行
+```bash
+./bin/app -reflect
+```
+即可在`app/GoTask`目录下生成GoTask对应的PHP代码。
+
+如需修改代码目录，可以在Go服务上加PHPPath和PHPNamespace两个公开变量。
+
+```go
+type App struct{
+  PHPPath string
+  PHPNamespace string
 }
 ```
 
