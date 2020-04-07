@@ -42,6 +42,24 @@ $process->start();
     ],
 ```
 
+### 代码生成
+1.0.0后开始支持通过go语言反射生成PHP代码。
+
+执行
+```bash
+./bin/app -reflect
+```
+即可在`app/GoTask`目录下生成GoTask对应的PHP代码。
+
+如需修改代码目录，可以在Go服务上加PHPPath和PHPNamespace两个公开变量。
+
+```go
+type App struct{
+  PHPPath string
+  PHPNamespace string
+}
+```
+
 ## PHP向Go投递
 ### 原理
 
