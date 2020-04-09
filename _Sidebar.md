@@ -1,4 +1,4 @@
-** Resources **
+**Resources**
 * [Installation](https://github.com/Reasno/gotask/wiki/Installation-&-Configuration)
 * [Document](https://github.com/Reasno/gotask/wiki/Documentation)
 * [FAQ](https://github.com/Reasno/gotask/wiki/FAQ)
