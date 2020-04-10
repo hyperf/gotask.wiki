@@ -2,7 +2,7 @@
 package main
 
 import (
-	"github.com/reasno/gotask/pkg/gotask"
+	"github.com/hyperf/gotask/pkg/gotask"
 	"log"
 )
 
@@ -26,4 +26,4 @@ func main() {
 
 ```
 Full Demo:
-https://github.com/Reasno/gotask/blob/master/example/Server.go
+https://github.com/Hyperf/gotask/blob/master/example/Server.go

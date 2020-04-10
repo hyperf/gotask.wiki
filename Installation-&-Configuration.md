@@ -1,7 +1,7 @@
 首先安装依赖。
 
 ```bash
-composer require reasno/gotask
+composer require hyperf/gotask
 ```
 
 如果是非Hyperf用户，可以跳过本节余下内容，直接进入使用说明。
@@ -18,10 +18,10 @@ php bin/hyperf.php vendor:publish
 return [
     'enable' => true,
     'executable' => BASE_PATH . '/bin/app',
-    'socket_address' => \Reasno\GoTask\ConfigProvider::address(),
+    'socket_address' => \Hyperf\GoTask\ConfigProvider::address(),
     'go2php' => [
         'enable' => true,
-        'address' => \Reasno\GoTask\ConfigProvider::address(),
+        'address' => \Hyperf\GoTask\ConfigProvider::address(),
     ],
     'go_build' => [
         'enable' => true,

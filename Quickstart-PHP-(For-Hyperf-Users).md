@@ -5,7 +5,7 @@ declare(strict_types=1);
 
 namespace App\Controller;
 
-use Reasno\GoTask\GoTask;
+use Hyperf\GoTask\GoTask;
 
 class IndexController extends AbstractController
 {
@@ -18,4 +18,4 @@ class IndexController extends AbstractController
     }
 }
 ```
-Full Working Demo: https://github.com/Reasno/gotask-benchmark/blob/master/app/Controller/IndexController.php
+Full Working Demo: https://github.com/Hyperf/gotask-benchmark/blob/master/app/Controller/IndexController.php

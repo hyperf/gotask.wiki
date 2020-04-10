@@ -67,7 +67,7 @@ interface GoTask
 ```php
 $socketIPCSender = new SocketIPCSender('127.0.0.1:6001');
 $pipeIPCSender = new PipeIPCSender($process); //Swoole\Process
-$socketGoTask = new SocketGoTask($connectionPool); //Reasno\GoTask\GoTaskConnectionPool
+$socketGoTask = new SocketGoTask($connectionPool); //Hyperf\GoTask\GoTaskConnectionPool
 $pipeGoTask = new PipeGoTask($process); //Swoole\Process
 /** @var SocketGoTask $gotask (Hyperf only) */
 $goTask = ApplicationContext::getContainer()->get(GoTask::class);
@@ -90,7 +90,7 @@ func Register(receiver interface{}) error
 // Run the sidecar, receive any fatal errors.
 func Run() error
 ```
-文档: https://godoc.org/github.com/Reasno/gotask/pkg/gotask
+文档: https://godoc.org/github.com/Hyperf/gotask/pkg/gotask
 
 ### 函数定义
 ```php
@@ -102,7 +102,7 @@ interface GoTask
 * $method: IPC函数名，形如'Struct.Func'。
 * $payload: 需要传递的信息。任何可以JSON序列化的值均可。
 * $flag: IPC协议的Flag。
-  * Reasno\GoTask\GoTask::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
+  * Hyperf\GoTask\GoTask::PAYLOAD_RAW：不自动序列化payload，作为[]bytes传递给Go
 
 ```go
 func (app *App) HelloString(payload interface{}, result *interface{}) err error
@@ -161,8 +161,8 @@ declare(strict_types=1);
 
 namespace App\GoTask;
 
-use Reasno\GoTask\GoTask;
-use Reasno\GoTask\GoTaskProxy;
+use Hyperf\GoTask\GoTask;
+use Hyperf\GoTask\GoTaskProxy;
 
 class Worker extends GoTaskProxy
 {
@@ -226,7 +226,7 @@ run(function () {
 ```php
     'go2php' => [
         'enable' => false,
-        'address' => \Reasno\GoTask\ConfigProvider::address(),
+        'address' => \Hyperf\GoTask\ConfigProvider::address(),
     ],
 ```
 在Go边车中，可以通过FQCN调用PHP对象的方法。
@@ -238,7 +238,7 @@ run(function () {
 	defer client.Close()
 
 	var res []byte
-	err = client.Call("Namespace\\Example::HelloString", "Reasno", &res)
+	err = client.Call("Namespace\\Example::HelloString", "Hyperf", &res)
 	if err != nil {
 		log.Fatalln(err)
 	}
@@ -263,15 +263,15 @@ class Example
 go2php使用的协议与php2go完全一致，不再赘述。
 
 ### 日志
-在 0.3.0 后go语言新增"github.com/reasno/gotask/pkg/log"包。Hyperf下开启`gotask.go2php.enable`后可用。
+在 0.3.0 后go语言新增"github.com/hyperf/gotask/pkg/log"包。Hyperf下开启`gotask.go2php.enable`后可用。
 
 log模块与默认的日志stdout重定向不同，是通过socket将日志投递给PHP。遵循PSR-3规范，功能更为丰富。可以理解为Hyperf日志组件的Go实现。
 
-文档：https://godoc.org/github.com/Reasno/gotask/pkg/log
+文档：https://godoc.org/github.com/Hyperf/gotask/pkg/log
 
 ### 配置
-在 0.3.0 后go语言新增"github.com/reasno/gotask/pkg/config"包。Hyperf下开启`gotask.go2php.enable`后可用。
+在 0.3.0 后go语言新增"github.com/hyperf/gotask/pkg/config"包。Hyperf下开启`gotask.go2php.enable`后可用。
 
 用于从Go边车获取PHP的Config配置。可以理解为Hyperf配置组件的Go实现。
 
-文档：https://godoc.org/github.com/Reasno/gotask/pkg/config
+文档：https://godoc.org/github.com/Hyperf/gotask/pkg/config
