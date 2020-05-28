@@ -90,7 +90,7 @@ func Register(receiver interface{}) error
 // Run the sidecar, receive any fatal errors.
 func Run() error
 ```
-文档: https://godoc.org/github.com/Hyperf/gotask/pkg/gotask
+文档: https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/gotask?tab=doc
 
 ### 函数定义
 ```php
@@ -267,11 +267,11 @@ go2php使用的协议与php2go完全一致，不再赘述。
 
 log模块与默认的日志stdout重定向不同，是通过socket将日志投递给PHP。遵循PSR-3规范，功能更为丰富。可以理解为Hyperf日志组件的Go实现。
 
-文档：https://godoc.org/github.com/Hyperf/gotask/pkg/log
+文档：https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/log?tab=doc
 
 ### 配置
 在 0.3.0 后go语言新增"github.com/hyperf/gotask/pkg/config"包。Hyperf下开启`gotask.go2php.enable`后可用。
 
 用于从Go边车获取PHP的Config配置。可以理解为Hyperf配置组件的Go实现。
 
-文档：https://godoc.org/github.com/Hyperf/gotask/pkg/config
+文档：https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/config?tab=doc
