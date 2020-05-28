@@ -17,4 +17,4 @@ A：不是的，Go项目可以分离出去独立部署，改一下配置文件�
 
 Q: 如何在Go和PHP之间共享配置？
 
-A: Go进程是Swoole Server的子进程，继承了Swoole的环境变量。Hyperf的.env在Go里可以直接用。
+A: Go进程是Swoole Server的子进程，继承了Swoole的环境变量。Hyperf的.env在Go里可以直接用。也可以使用封装好的[config](https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/config?tab=doc)包。
