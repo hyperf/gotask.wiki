@@ -191,15 +191,21 @@ class Worker extends GoTaskProxy
 ```bash
 ./bin/app -reflect
 ```
-即可在`app/GoTask`目录下生成GoTask对应的PHP代码。
+即可在标准输出生成GoTask对应的PHP代码。
 
-如需修改代码目录，可以在Go服务上加PHPPath和PHPNamespace两个公开变量。
+如需直接生成到代码目录，可以在Go服务上加PHPPath和PHPNamespace两个公开变量。
 
 ```go
 type App struct{
   PHPPath string
   PHPNamespace string
 }
+```
+
+Hyperf用户如果需要在自定义命令行中使用GoTask，可以实现WithGoTask接口。
+
+```php
+class MyCommand extends HyperfCommand implements WithGoTask {}
 ```
 
 ## Go向PHP投递
@@ -263,15 +269,54 @@ class Example
 go2php使用的协议与php2go完全一致，不再赘述。
 
 ### 日志
-在 0.3.0 后go语言新增"github.com/hyperf/gotask/pkg/log"包。Hyperf下开启`gotask.go2php.enable`后可用。
+在 0.3.0 后go语言新增"github.com/hyperf/gotask/v2/pkg/log"包。Hyperf下开启`gotask.go2php.enable`后可用。
 
 log模块与默认的日志stdout重定向不同，是通过socket将日志投递给PHP。遵循PSR-3规范，功能更为丰富。可以理解为Hyperf日志组件的Go实现。
 
 文档：https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/log?tab=doc
 
 ### 配置
-在 0.3.0 后go语言新增"github.com/hyperf/gotask/pkg/config"包。Hyperf下开启`gotask.go2php.enable`后可用。
+在 0.3.0 后go语言新增"github.com/hyperf/gotask/v2/pkg/config"包。Hyperf下开启`gotask.go2php.enable`后可用。
 
 用于从Go边车获取PHP的Config配置。可以理解为Hyperf配置组件的Go实现。
 
 文档：https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/config?tab=doc
+
+### mongo_client
+
+在 2.1.0 后新增"github.com/hyperf/gotask/v2/pkg/mongo_client"包。通过该模块封装Mongo查询，使得PHP侧获得如下API：
+
+```php
+<?php
+namespace App\Controller;
+
+use Hyperf\GoTask\MongoClient\MongoClient;
+
+class IndexController
+{
+    public function index(MongoClient $client)
+    {
+        $col = $client->my_database->my_col;
+        $col->insertOne(['gender' => 'male', 'age' => 18]);
+        $col->insertMany([['gender' => 'male', 'age' => 20], ['gender' => 'female', 'age' => 18]]);
+        $col->countDocuments();
+        $col->findOne(['gender' => 'male']);
+        $col->find(['gender' => 'male'], ['skip' => 1, 'limit' => 1]);
+        $col->updateOne(['gender' => 'male'], ['$inc' => ['age' => 1]]);
+        $col->updateMany(['gender' => 'male'], ['$inc' => ['age' => 1]]);
+        $col->replaceOne(['gender' => 'female'], ['gender' => 'female', 'age' => 15]);
+        $col->aggregate([
+              ['$match' => ['gender' => 'male']],
+              ['$group' => ['_id' => '$gender', 'total' => ['$sum' => '$age']]],
+        ]);
+        $col->deleteOne(['gender' => 'male']);
+        $col->deleteMany(['age' => 15]);
+        $col->drop();
+        // if there is a command not yet supported, use runCommand or runCommandCursor.
+        $client->my_database->runCommand(['ping' => 1]);
+        return $client->my_database->runCommandCursor(['listCollections' => 1]); 
+    }
+}
+```
+
+文档：https://pkg.go.dev/github.com/hyperf/gotask/v2/pkg/mongo_client?tab=doc
