@@ -203,7 +203,7 @@ type App struct{
 ```
 
 ### 命令行环境
-v2.1.0 起，Hyperf用户如果需要在命令行中使用GoTask，只需实现WithGoTask接口。
+v2.1.0 起，Hyperf用户如果需要在命令行中向Go进程投递，只需实现WithGoTask接口。
 
 ```php
 class MyCommand extends HyperfCommand implements WithGoTask {}
