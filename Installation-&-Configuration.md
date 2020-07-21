@@ -9,7 +9,7 @@ composer require hyperf/gotask
 Hyperf用户请继续执行。
 
 ```bash
-php bin/hyperf.php vendor:publish
+php bin/hyperf.php vendor:publish hyperf/gotask
 ```
 
 在config/autoload/gotask.php打开配置文件，可以看到如下内容：
