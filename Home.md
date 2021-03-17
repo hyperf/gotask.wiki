@@ -4,4 +4,4 @@ Welcome to the gotask wiki!
 https://github.com/Hyperf/gotask/wiki/Installation-&-Configuration
 
 ### 文档
-https://github.com/Hyperf/gotask/wiki/Documentation
+https://github.com/Hyperf/gotask/wiki/Document
